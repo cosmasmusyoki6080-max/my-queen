@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentine's Day My Love ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background:url("me.jpg") no-repeat center center/cover;
+      position:relative;
+    }
+
+    /* Reddish overlay */
+    .overlay{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(255, 0, 60, 0.45);
+      backdrop-filter: blur(3px);
+      z-index:1;
+    }
+
+    /* Flower decoration */
+    .flowers{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:2;
+      pointer-events:none;
+      opacity:0.85;
+      background-image:url("https://i.ibb.co/4ZpFfYL/roses.png");
+      background-repeat:repeat;
+      background-size:220px;
+      mix-blend-mode:screen;
+    }
+
+    /* Top right image (beib.jpg) */
+    .top-photo{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:6;
+      text-align:center;
+      animation:photoFloat 3s ease-in-out infinite alternate;
+    }
+
+    .top-photo img{
+      width:130px;
+      height:130px;
+      border-radius:20px;
+      object-fit:cover;
+      border:4px solid rgba(255, 255, 255, 0.7);
+      box-shadow:0 0 25px rgba(255,0,100,0.9);
+      outline:3px solid rgba(255,0,80,0.7);
+      outline-offset:4px;
+      background:rgba(255,255,255,0.2);
+    }
+
+    .top-photo span{
+      display:block;
+      margin-top:8px;
+      font-size:1rem;
+      color:#fff;
+      font-weight:bold;
+      text-shadow:0 0 15px rgba(255,0,90,1);
+    }
+
+    @keyframes photoFloat{
+      from{ transform:translateY(0px); }
+      to{ transform:translateY(10px); }
+    }
+
+    /* Main card */
+    .card{
+      position:relative;
+      z-index:3;
+      width:90%;
+      max-width:850px;
+      margin:auto;
+      top:50%;
+      transform:translateY(-50%);
+      text-align:center;
+      padding:40px 25px;
+      border-radius:25px;
+      background:rgba(0,0,0,0.45);
+      border:2px solid rgba(255,255,255,0.2);
+      box-shadow:0px 0px 40px rgba(255,0,100,0.8);
+      animation:fadeIn 2s ease-in-out;
+    }
+
+    h1{
+      font-size:3rem;
+      color:#fff;
+      text-shadow:0 0 20px #ff004c, 0 0 40px #ff006a;
+      margin-bottom:15px;
+      animation:glow 2s infinite alternate;
+    }
+
+    h2{
+      font-size:1.5rem;
+      color:#ffd6e6;
+      margin-bottom:20px;
+    }
+
+    p{
+      color:#fff;
+      font-size:1.2rem;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .love-lines{
+      margin-top:20px;
+      font-size:1.1rem;
+      color:#ffdee9;
+      font-style:italic;
+      text-shadow:0 0 10px rgba(255,0,80,0.6);
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:25px;
+      padding:12px 30px;
+      background:#ff004c;
+      color:white;
+      border:none;
+      border-radius:50px;
+      font-size:1.1rem;
+      cursor:pointer;
+      box-shadow:0 0 20px rgba(255,0,80,0.9);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#ff2f70;
+      transform:scale(1.08);
+      box-shadow:0 0 30px rgba(255,0,120,1);
+    }
+
+    /* Heart falling animation */
+    .heart{
+      position:absolute;
+      top:-50px;
+      color:#ff004c;
+      font-size:20px;
+      animation:fall linear infinite;
+      text-shadow:0 0 15px rgba(255,0,90,0.9);
+      z-index:4;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 15px #ff004c, 0 0 30px #ff006a;
+      }
+      to{
+        text-shadow:0 0 30px #ff004c, 0 0 60px #ff006a;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(-50%) scale(0.9);
+      }
+      to{
+        opacity:1;
+        transform:translateY(-50%) scale(1);
+      }
+    }
+
+    /* Popup Love Box */
+    .popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%) scale(0);
+      width:85%;
+      max-width:420px;
+      background:rgba(0,0,0,0.8);
+      border:2px solid rgba(255,255,255,0.3);
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      z-index:10;
+      box-shadow:0 0 40px rgba(255,0,100,0.9);
+      transition:0.4s ease;
+    }
+
+    .popup.active{
+      transform:translate(-50%, -50%) scale(1);
+    }
+
+    .popup h3{
+      color:#ffdee9;
+      font-size:1.8rem;
+      margin-bottom:10px;
+      text-shadow:0 0 15px #ff004c;
+    }
+
+    .popup p{
+      font-size:1.1rem;
+      color:white;
+      margin-bottom:15px;
+      line-height:1.6;
+    }
+
+    .close-btn{
+      background:#ff004c;
+      color:white;
+      border:none;
+      padding:10px 20px;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:1rem;
+      box-shadow:0 0 15px rgba(255,0,90,0.8);
+    }
+
+    .close-btn:hover{
+      background:#ff2f70;
+    }
+
+    /* Fireworks Canvas */
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:8;
+      pointer-events:none;
+    }
+
+    /* Mobile adjustments */
+    @media(max-width:600px){
+      h1{ font-size:2.2rem; }
+      .top-photo img{
+        width:100px;
+        height:100px;
+      }
+      .card{
+        padding:30px 18px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+  <div class="flowers"></div>
+
+  <!-- Top right image -->
+  <div class="top-photo">
+    <img src="beib.jpg" alt="My Love">
+    <span>My Love 💖</span>
+  </div>
+
+  <div class="card">
+    <h1>Happy Valentine's Day ❤️</h1>
+    <h2>To My Beautiful Love 💕</h2>
+
+    <p>
+      My love, you are the sweetest part of my life.  
+      Every moment with you feels like magic ✨  
+      You are my happiness, my peace, my forever.  
+    </p>
+
+    <p class="love-lines">
+      🌹 "If love was a flower, you’d be my most beautiful rose." <br/>
+      💘 "You are my today, my tomorrow, and my always." <br/>
+      ❤️ "I don’t need a perfect world, I only need you." <br/>
+      💞 "Every heartbeat of mine whispers your name."  
+    </p>
+
+    <button class="btn" onclick="showLove()">Click For Surprise 💝</button>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <h3>💖 I LOVE YOU 💖</h3>
+    <p>
+      You are my queen, my heartbeat, my forever. <br>
+      Happy Valentine’s Day my love 🌹❤️ <br><br>
+      I choose you today, tomorrow, and always 💞
+    </p>
+    <button class="close-btn" onclick="closeLove()">Close 💘</button>
+  </div>
+
+  <!-- Fireworks canvas -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- Romantic music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    // Falling hearts
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      let hearts = ["💖","💘","❤️","💞","💕"];
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 220);
+
+    // Popup + Fireworks
+    const popup = document.getElementById("popup");
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let fireworks = [];
+
+    function random(min, max){
+      return Math.random() * (max - min) + min;
+    }
+
+    function Firework(x, y){
+      this.x = x;
+      this.y = y;
+      this.particles = [];
+
+      for(let i=0; i<100; i++){
+        this.particles.push({
+          x: x,
+          y: y,
+          speedX: random(-5, 5),
+          speedY: random(-5, 5),
+          radius: random(2, 4),
+          life: random(40, 80)
+        });
+      }
+    }
+
+    function animateFireworks(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      fireworks.forEach((fw, index) => {
+        fw.particles.forEach((p, pIndex) => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.life--;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,0,80,0.85)";
+          ctx.fill();
+
+          if(p.life <= 0){
+            fw.particles.splice(pIndex, 1);
+          }
+        });
+
+        if(fw.particles.length === 0){
+          fireworks.splice(index, 1);
+        }
+      });
+
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    function showLove(){
+      popup.classList.add("active");
+
+      // fireworks burst
+      for(let i=0; i<10; i++){
+        fireworks.push(new Firework(random(80, canvas.width-80), random(100, canvas.height-250)));
+      }
+    }
+
+    function closeLove(){
+      popup.classList.remove("active");
+    }
+
+    // Resize support
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
+<footer>&copy cosjacq 2026.</footer>
